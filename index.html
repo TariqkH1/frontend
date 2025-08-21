@@ -3,7 +3,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Startup Rise EU - Replicated Design</title>
+    <meta name="description" content="Modern magazine carousel featuring the latest stories, industry insights, and trending articles with automatic scrolling and touch-friendly navigation.">
+    <meta name="keywords" content="magazine, carousel, stories, articles, industry insights, modern design, responsive">
+    <meta name="author" content="Frontend Magazine">
+    
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="Modern Magazine Carousel">
+    <meta property="og:description" content="Discover the latest stories and industry insights with our modern, touch-friendly magazine carousel.">
+    <meta property="og:type" content="website">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHZpZXdCb3g9IjAgMCAzMiAzMiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iOCIgZmlsbD0iIzAwN2JmZiIvPgo8cGF0aCBkPSJNOCAxMmgxNnY4SDh6IiBmaWxsPSJ3aGl0ZSIvPgo8L3N2Zz4K">
+    
+    <title>Modern Magazine Carousel - Latest Stories & Insights</title>
     <link rel="stylesheet" href="style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -136,26 +148,36 @@
             </div>
         </section>
 
-        <section class="magazines-section dark-bg">
+        <section class="carousel-section magazines-section dark-bg">
             <div class="container">
                 <h2 class="section-title white-text">MAGAZINES</h2>
-                <div class="carousel-nav">
-                    <button class="prev-btn">‹</button>
-                    <button class="next-btn">›</button>
-                </div>
-                <div class="carousel-container magazines-carousel" id="magazines-carousel">
+                <div class="carousel-wrapper" data-carousel>
+                    <button class="carousel-nav-arrow prev">‹</button>
+                    <button class="carousel-nav-arrow next">›</button>
+                    <div class="carousel-container magazines-carousel" id="magazines-carousel">
+                    </div>
+                    <div class="carousel-indicators">
+                        <button class="carousel-dot active"></button>
+                        <button class="carousel-dot"></button>
+                        <button class="carousel-dot"></button>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <section class="stories-section gradient-bg">
+        <section class="carousel-section stories-section gradient-bg">
             <div class="container">
                 <h2 class="section-title">STORIES</h2>
-                <div class="carousel-nav">
-                    <button class="prev-btn">‹</button>
-                    <button class="next-btn">›</button>
-                </div>
-                <div class="carousel-container stories-carousel" id="stories-carousel">
+                <div class="carousel-wrapper" data-carousel>
+                    <button class="carousel-nav-arrow prev">‹</button>
+                    <button class="carousel-nav-arrow next">›</button>
+                    <div class="carousel-container stories-carousel" id="stories-carousel">
+                    </div>
+                    <div class="carousel-indicators">
+                        <button class="carousel-dot active"></button>
+                        <button class="carousel-dot"></button>
+                        <button class="carousel-dot"></button>
+                    </div>
                 </div>
             </div>
         </section>
@@ -173,14 +195,19 @@
             </div>
         </section>
 
-        <section class="insights-section gradient-bg">
+        <section class="carousel-section insights-section gradient-bg">
             <div class="container">
                 <h2 class="section-title">INDUSTRY INSIGHTS</h2>
-                <div class="carousel-nav">
-                    <button class="prev-btn">‹</button>
-                    <button class="next-btn">›</button>
-                </div>
-                <div class="carousel-container insights-carousel" id="insights-carousel">
+                <div class="carousel-wrapper" data-carousel>
+                    <button class="carousel-nav-arrow prev">‹</button>
+                    <button class="carousel-nav-arrow next">›</button>
+                    <div class="carousel-container insights-carousel" id="insights-carousel">
+                    </div>
+                    <div class="carousel-indicators">
+                        <button class="carousel-dot active"></button>
+                        <button class="carousel-dot"></button>
+                        <button class="carousel-dot"></button>
+                    </div>
                 </div>
             </div>
         </section>
