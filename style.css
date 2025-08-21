@@ -6,6 +6,8 @@
     --medium-grey: #888;
     --blue-bg: #007bff;
     --blue-gradient: linear-gradient(135deg, #007bff, #2c93ff);
+    --card-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    --card-radius: 12px;
 }
 
 * {
@@ -126,8 +128,8 @@ body {
     position: absolute;
     background-color: var(--blue-bg);
     min-width: 220px;
-    max-height: 300px; /* Added for scrolling */
-    overflow-y: auto; /* Added for scrolling */
+    max-height: 300px;
+    overflow-y: auto;
     box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
     z-index: 1;
     border-radius: 5px;
@@ -185,7 +187,7 @@ body {
 }
 
 .main-content-with-padding {
-    padding-top: 80px; /* Adjust this value based on header height */
+    padding-top: 80px;
 }
 
 /* Main Content */
@@ -228,71 +230,283 @@ body {
     object-fit: cover;
 }
 
-/* Carousels (Magazines, Stories, Insights) */
+/* Enhanced Carousel Section */
+.carousel-section {
+    padding: 4rem 0;
+    position: relative;
+}
+
+.carousel-wrapper {
+    position: relative;
+    overflow: hidden;
+    padding: 0 60px;
+}
+
 .carousel-container {
     display: flex;
-    overflow-x: hidden;
-    padding: 2rem 0;
-    gap: 1.5rem;
-    scroll-behavior: smooth;
-
+    gap: 2rem;
+    transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    padding: 1rem 0 3rem 0;
+    cursor: grab;
+    align-items: flex-start;
 }
 
-.carousel-container::-webkit-scrollbar {
-    display: none;
+.carousel-container:active {
+    cursor: grabbing;
 }
 
+/* Enhanced Carousel Items */
 .carousel-item {
     flex-shrink: 0;
-    scroll-snap-align: center; 
-    text-align: center;
-    width: 250px;
-    transition: transform 0.3s ease-in-out, opacity 0.3s ease-in-out;
-    opacity: 0.7;
-    transform: scale(0.9);
+    width: 350px;
+    background: var(--white);
+    border-radius: var(--card-radius);
+    box-shadow: var(--card-shadow);
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    transform: scale(0.95);
+    opacity: 0.8;
+    display: flex;
+    flex-direction: column;
+    height: auto;
+}
+
+.carousel-item:hover {
+    transform: scale(1.02) translateY(-8px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
 }
 
 .carousel-item.active {
-    transform: scale(1.1);
+    transform: scale(1);
     opacity: 1;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
 }
 
 .carousel-item img {
     width: 100%;
-    height: auto;
-    border-radius: 8px;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    height: 200px;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+    display: block;
 }
 
+.carousel-item:hover img {
+    transform: scale(1.05);
+}
+
+.carousel-item h4 {
+    padding: 1rem;
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--dark-grey);
+    text-align: center;
+}
+
+.carousel-item-content {
+    padding: 1.5rem;
+}
+
+.carousel-item-badge {
+    background: var(--blue-bg);
+    color: var(--white);
+    padding: 0.4rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    display: inline-block;
+    margin-bottom: 1rem;
+}
+
+.carousel-item h3 {
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    line-height: 1.4;
+    color: var(--dark-grey);
+}
+
+.carousel-item-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--medium-grey);
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+/* Magazine Carousel Specific Styles */
 .magazines-carousel .carousel-item {
     width: 250px;
+    background: transparent;
+    box-shadow: none;
+    text-align: center;
+    padding: 0;
 }
 
 .magazines-carousel .carousel-item img {
-    box-shadow: none;
-    border-radius: 0;
-}
-
-.stories-carousel .carousel-item img {
-    width: 100%;
-    height: 140px; /* New rule for Stories images */
+    height: 320px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
     object-fit: cover;
 }
 
-
-.stories-section, .insights-section {
-    padding: 3rem 0;
+.magazines-carousel .carousel-item h4 {
     color: var(--white);
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-top: 1rem;
+    padding: 0 0.5rem;
 }
 
-.stories-section .section-title, .insights-section .section-title {
-    color: var(--white);
+/* Stories Carousel Specific Styles */
+.stories-carousel .carousel-item {
+    background: transparent;
+    box-shadow: none;
+    text-align: center;
+    padding: 0;
 }
 
+.stories-carousel .carousel-item img {
+    height: 200px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.stories-carousel .carousel-item h4 {
+    color: var(--white);
+    font-size: 1rem;
+    font-weight: 500;
+    margin-top: 1rem;
+    padding: 0 0.5rem;
+}
+
+/* Insights Carousel Specific Styles */
+.insights-carousel .carousel-item {
+    background: transparent;
+    box-shadow: none;
+    text-align: center;
+    padding: 0;
+}
+
+.insights-carousel .carousel-item img {
+    height: 200px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.insights-carousel .carousel-item h4 {
+    color: var(--white);
+    font-size: 1rem;
+    font-weight: 500;
+    margin-top: 1rem;
+    padding: 0 0.5rem;
+}
+
+/* Navigation Arrows */
+.carousel-nav-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255, 255, 255, 0.95);
+    border: none;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    color: var(--dark-grey);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    z-index: 10;
+}
+
+.carousel-nav-arrow:hover {
+    background: var(--white);
+    transform: translateY(-50%) scale(1.1);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+
+.carousel-nav-arrow.prev {
+    left: 10px;
+}
+
+.carousel-nav-arrow.next {
+    right: 10px;
+}
+
+/* For dark background sections */
+.dark-bg .carousel-nav-arrow {
+    background: rgba(255, 255, 255, 0.9);
+    color: var(--dark-grey);
+}
+
+/* Dot Indicators */
+.carousel-indicators {
+    display: flex;
+    justify-content: center;
+    gap: 0.8rem;
+    margin-top: 2rem;
+}
+
+.carousel-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.5);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: none;
+    position: relative;
+    overflow: hidden;
+}
+
+.carousel-dot.active {
+    background: var(--white);
+    transform: scale(1.2);
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+}
+
+.carousel-dot:hover {
+    background: rgba(255, 255, 255, 0.8);
+    transform: scale(1.1);
+}
+
+/* Auto-play progress indicator */
+.carousel-dot.active::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    border-radius: 50%;
+    background: conic-gradient(from 0deg, #007bff 0deg, transparent 0deg);
+    animation: none;
+}
+
+/* For light background sections */
+.container:not(.dark-bg) .carousel-dot {
+    background: rgba(0, 0, 0, 0.3);
+}
+
+.container:not(.dark-bg) .carousel-dot.active {
+    background: var(--blue-bg);
+}
+
+.container:not(.dark-bg) .carousel-dot:hover {
+    background: rgba(0, 0, 0, 0.5);
+}
+
+/* Legacy carousel nav (keeping for backward compatibility) */
 .carousel-nav {
     display: flex;
     justify-content: flex-end;
     gap: 1rem;
+    margin-bottom: 1rem;
 }
 
 .carousel-nav button {
@@ -304,6 +518,20 @@ body {
     height: 40px;
     border-radius: 50%;
     cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.carousel-nav button:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+.stories-section, .insights-section {
+    padding: 3rem 0;
+    color: var(--white);
+}
+
+.stories-section .section-title, .insights-section .section-title {
+    color: var(--white);
 }
 
 /* Recent Articles Section */
@@ -448,19 +676,6 @@ body {
     color: rgba(255, 255, 255, 0.6);
 }
 
-.carousel-item h4 {
-    color: var(--white);
-    font-size: 1rem;
-    font-weight: 500;
-    margin-top: 0.5rem;
-}
-
-.magazines-carousel .carousel-item h4 {
-    color: var(--white);
-    text-align: center;
-    font-size: 1.25rem;
-}
-
 /* Off-canvas Menu */
 .off-canvas-menu {
     position: fixed;
@@ -531,8 +746,8 @@ body {
     list-style: none;
     padding-left: 1rem;
     margin-top: 0.5rem;
-    max-height: 200px; /* Added for scrolling */
-    overflow-y: auto; /* Added for scrolling */
+    max-height: 200px;
+    overflow-y: auto;
 }
 
 .dropdown-content-mobile.is-open {
@@ -551,4 +766,64 @@ body {
 
 .menu-social .social-icons a img {
     margin-right: 1rem;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .carousel-item {
+        width: 280px;
+    }
+    
+    .magazines-carousel .carousel-item {
+        width: 200px;
+    }
+    
+    .magazines-carousel .carousel-item img {
+        height: 280px;
+    }
+
+    .carousel-wrapper {
+        padding: 0 40px;
+    }
+
+    .section-title {
+        font-size: 1.8rem;
+    }
+
+    .featured-section {
+        grid-template-columns: 1fr;
+    }
+
+    .recent-articles-section {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .carousel-item {
+        width: 260px;
+    }
+    
+    .magazines-carousel .carousel-item {
+        width: 180px;
+    }
+    
+    .magazines-carousel .carousel-item img {
+        height: 240px;
+    }
+
+    .carousel-wrapper {
+        padding: 0 30px;
+    }
+
+    .carousel-nav-arrow {
+        width: 40px;
+        height: 40px;
+        font-size: 1rem;
+    }
+
+    .container {
+        padding: 0 15px;
+    }
 }
